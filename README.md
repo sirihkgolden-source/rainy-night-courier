@@ -1,13 +1,24 @@
-# 雨夜快遞 Rainy Night Courier（試玩版）
+# 《雨夜快遞》Rainy Night Courier（暫名）
 
-未來香港雨夜，駕駛飛行快遞車接單、取貨、限時送達，賺錢升級引擎。
+雨夜飛行送貨遊戲：喺未來香港夜市上空接單、取貨、限時送達、賺錢升級架車。
+自由飛行、四個特訓賽道、收集碎片同影相模式保留。
 
-▶ 試玩：https://sirihkgolden-source.github.io/rainy-night-courier/
+Derivative work based on the open-source city engine of
+[Neon Zenith](https://github.com/billpwchan/neon-zenith) by Bill Chan (MIT).
+See `DERIVATIVE.md` for what changed, `CREDITS.md` for third-party asset
+licences still in the build, and `CUT_LEDGER.md` for the per-cut record.
 
-- 手機首載約 34–52MB，建議 Wi-Fi 開第一次；之後背景補高清，有離線快取。
-- 入到自由飛行後，左上角訂單卡撳「接單」開始送貨。
-- 存檔喺瀏覽器本機。
+## Run locally
 
-## 授權與鳴謝
+Node ≥ 20.19:
 
-本作係開源遊戲 Neon Zenith（Bill Chan）嘅衍生改版：程式 MIT，模型 CC BY 4.0，貼圖 CC0，字體 SIL OFL。詳見 LICENSE、CREDITS.md、DERIVATIVE.md。
+```bash
+npm ci --ignore-scripts
+npm run dev        # http://127.0.0.1:5200
+```
+
+`npm run build` writes a static site to `dist/` (the phone half-size texture
+copies, including `tex/signs.s.webp`, are generated during the build).
+
+WebGPU is used where available, with an automatic WebGL2 fallback.
+Touch controls and lighter textures are built in for phones.
