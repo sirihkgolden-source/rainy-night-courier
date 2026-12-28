@@ -1,0 +1,26 @@
+{
+  "name": "雨夜快遞（暫名）Rainy Night Courier",
+  "short_name": "雨夜快遞",
+  "lang": "zh-Hant",
+  "description": "雨夜飛行送貨：接單、限時送達、賺錢升級。衍生自開源作品 Neon Zenith（MIT）。",
+  "start_url": ".",
+  "scope": ".",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#05050a",
+  "theme_color": "#05050a",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "og.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
