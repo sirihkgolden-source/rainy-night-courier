@@ -1,0 +1,25 @@
+name: import-site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack site
+        run: |
+          curl -fL -o part-aa "https://muse.ai/files/1534770393048075/1156297833940308/zq32758hma8qj2vl825bjqya/rnc-part-aa"
+          curl -fL -o part-ab "https://muse.ai/files/1534770393048075/1231595779821360/v6ufqid4iajk0f5c8o9hpsc0/rnc-part-ab"
+          curl -fL -o part-ac "https://muse.ai/files/1534770393048075/2433921677350258/tojhonkyfi3pgyp5yl545t5q/rnc-part-ac"
+          curl -fL -o part-ad "https://muse.ai/files/1534770393048075/1520234703372625/fhcdcvtrpu32rqn86igzx47t/rnc-part-ad"
+          cat part-aa part-ab part-ac part-ad > site.zip
+          unzip -o site.zip
+          rm -f part-aa part-ab part-ac part-ad site.zip
+      - name: Commit site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Rainy Night Courier trial build (12 cuts)"
+          git push
