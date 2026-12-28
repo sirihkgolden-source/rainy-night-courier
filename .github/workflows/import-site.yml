@@ -9,10 +9,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download and unpack site
         run: |
-          curl -fL -o part-aa "https://muse.ai/files/1534770393048075/1037088625556693/uawmept1c7m8vp0txlanpn3s/rnc5-part-aa"
-          curl -fL -o part-ab "https://muse.ai/files/1534770393048075/4688143414806605/30zwozmpf7g6ur8au6eayaol/rnc5-part-ab"
-          curl -fL -o part-ac "https://muse.ai/files/1534770393048075/2308328519736026/zwaofiryy74ilf2agj6k0478/rnc5-part-ac"
-          curl -fL -o part-ad "https://muse.ai/files/1534770393048075/1219197971053412/vuwe9ayy8ph90b7w9klpzlqt/rnc5-part-ad"
+          curl -fL -o part-aa "https://muse.ai/files/1534770393048075/2402896667166541/zcyeygcjs3gb56p5cnhmv7yi/rnc6-part-aa"
+          curl -fL -o part-ab "https://muse.ai/files/1534770393048075/2313269012958441/4ya3nwmq12djuq2dteefhcyl/rnc6-part-ab"
+          curl -fL -o part-ac "https://muse.ai/files/1534770393048075/3759127054268364/bdgytcubn2lfw8f26ok7qyh7/rnc6-part-ac"
+          curl -fL -o part-ad "https://muse.ai/files/1534770393048075/1947839963220881/2sjn2c0guo3kw30ocupwzfvp/rnc6-part-ad"
           cat part-aa part-ab part-ac part-ad > site.zip
           unzip -o site.zip
           rm -f part-aa part-ab part-ac part-ad site.zip
