@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#05050a" />
+    <title>雨夜快遞 Rainy Night Courier（暫名）· 雨夜飛行送貨</title>
+    <meta name="description" content="雨夜飛行送貨：喺未來香港夜市接單、限時送達、賺錢升級。衍生自開源作品 Neon Spire（MIT）。" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"雨夜快遞（暫名）","alternateName":"Rainy Night Courier","description":"雨夜飛行送貨遊戲，衍生自開源作品 Neon Spire（MIT，Bill Chan）。","genre":["Delivery","Flying","Open world"],"inLanguage":["zh-Hant","en"]}</script>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="雨夜快遞（暫名）· 雨夜飛行送貨" />
+    <meta property="og:description" content="接單、起飛、限時送達——雨夜入面嘅飛行快遞。" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>#film{z-index:5;background:#04040a;transition:opacity 1.2s;position:absolute;inset:0;overflow:hidden}#film.done{opacity:0}#film img,#film video{object-fit:cover;opacity:0;width:100%;height:100%;transition:opacity 1.2s;position:absolute;inset:0}#film img{animation:60s cubic-bezier(.2,.6,.3,1) both drift}#film .on{opacity:1}#film.driven video,#film.driven picture{transform:translate(calc(var(--steer,0) * -3%), calc(var(--lift,0) * 3%)) rotate(calc(var(--steer,0) * -1.6deg)) scale(calc(1 + var(--lean,0) * .14 + var(--push,0) * .08));transition:opacity 1.2s,transform .9s cubic-bezier(.2,.7,.2,1);position:absolute;inset:0}#film.dip video{opacity:0;transition:opacity .9s}#loader:before{content:"";background:linear-gradient(#04040a4d 0%,#04040a1f 32%,#04040a99 66%,#04040aeb 100%);position:absolute;inset:0}@keyframes drift{0%{transform:scale(1.12)}to{transform:scale(1)}}@media (prefers-reduced-motion:reduce){#film img{animation:none}}#loader.boot,#loader.boot *{font-family:ui-monospace,Menlo,PingFang TC,Microsoft JhengHei,monospace!important}</style>
+    <script type="module" crossorigin src="/assets/index-BuA0Ts38.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BAEgGOYL.css">
+  </head>
+  <body>
+    <canvas id="gl"></canvas>
+    <!-- Cloudflare keeps these files for hours whatever the headers say: a new picture under an old name needs a new ?number -->
+    <div id="ui"><div id="fade"></div><div id="film"><picture><source media="(orientation: portrait)" srcset="/still-tall.webp?2"><img src="/still-wide.webp?2" alt="" fetchpriority="high" onload="this.className='on'"></picture><video muted playsinline disablepictureinpicture tabindex="-1" onplaying="this.className='on'"></video></div>
+    <script>
+    /* the city takes a while to come down, so the title opens on a film of the first ride: out of Temple Street and over the clouds. The still stays for whoever saves data, asked for less motion, or cannot play it */
+    (function () {
+      var v = document.querySelector('#film video'), c = navigator.connection || {}, q = location.search;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /2g/.test(c.effectiveType || '') || /[?&](cam|fly)\b/.test(q)) { v.remove(); return; }
+      var f = '/flight-' + (matchMedia('(orientation: portrait)').matches ? 'tall' : 'wide');
+      v.innerHTML = '<source src="' + f + '.av1.mp4" type=\'video/mp4; codecs="av01.0.05M.08"\'><source src="' + f + '.mp4" type="video/mp4">';
+      v.muted = true;
+      var p = v.play(); if (p) p.catch(function () {});
+    })();
+    </script><div id="loader" class="boot"><div class="lw">
+      <div class="lt"><b>雨夜快遞</b> · RAINY NIGHT COURIER（暫名）</div><div class="bar"><i></i></div><div class="st">BOOTING</div>
+      <a class="src" href="https://github.com/billpwchan/neon-zenith" target="_blank" rel="noopener"><span class="zh">源碼</span>OPEN SOURCE ON GITHUB ★</a><br />
+</div></div></div>
+    <script>
+    /* Two visitors get a film of the place instead of the place. One has no graphics card at work (acceleration switched off,
+       a remote desktop, a site's checking robot), where the scene would stand still for minutes. The other holds a phone that ran
+       out of memory: its browser ends the page without a word and loads it again, over and over. So a phone keeps a note for as
+       long as the page is on its screen, and a page that finds one was ended, not left. ?live goes in all the same. */
+    (function () {
+      var live = /[?&]live\b/.test(location.search), NOTE = 'spire.on', beat, fell = false;
+      var film = function (why) { window.__soft = why; var s = document.createElement('script'); s.src = '/film/soft.js?2'; document.head.appendChild(s); };
+      var on = function () { try { localStorage.setItem(NOTE, Date.now()); } catch (e) {} }, off = function () { clearInterval(beat); try { localStorage.removeItem(NOTE); } catch (e) {} };
+      var watch = function () { off(); if (!document.hidden) { on(); beat = setInterval(on, 4000); } };
+      if (matchMedia('(pointer: coarse)').matches) {
+        try { fell = Date.now() - localStorage.getItem(NOTE) < 9e4; } catch (e) { /* private window */ }
+        off();
+        if (fell || (!live && navigator.deviceMemory <= 2)) return film(fell ? 'fell' : 'small');
+        watch();
+        document.addEventListener('visibilitychange', watch); addEventListener('pagehide', off); addEventListener('pageshow', watch);
+      }
+      if (live) return;
+      try {
+        var g = document.createElement('canvas').getContext('webgl2'), x = g.getExtension('WEBGL_debug_renderer_info');
+        if (/swiftshader|llvmpipe|basic render|software/i.test(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER))) film('card');
+        (g.getExtension('WEBGL_lose_context') || { loseContext: function () {} }).loseContext();
+      } catch (e) { /* no WebGL2 at all: the scene says so itself */ }
+    })();
+    </script>
+  </body>
+</html>
