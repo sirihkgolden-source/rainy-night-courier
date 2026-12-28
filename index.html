@@ -20,7 +20,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <style>#film{z-index:5;background:#04040a;transition:opacity 1.2s;position:absolute;inset:0;overflow:hidden}#film.done{opacity:0}#film img,#film video{object-fit:cover;opacity:0;width:100%;height:100%;transition:opacity 1.2s;position:absolute;inset:0}#film img{animation:60s cubic-bezier(.2,.6,.3,1) both drift}#film .on{opacity:1}#film.driven video,#film.driven picture{transform:translate(calc(var(--steer,0) * -3%), calc(var(--lift,0) * 3%)) rotate(calc(var(--steer,0) * -1.6deg)) scale(calc(1 + var(--lean,0) * .14 + var(--push,0) * .08));transition:opacity 1.2s,transform .9s cubic-bezier(.2,.7,.2,1);position:absolute;inset:0}#film.dip video{opacity:0;transition:opacity .9s}#loader:before{content:"";background:linear-gradient(#04040a4d 0%,#04040a1f 32%,#04040a99 66%,#04040aeb 100%);position:absolute;inset:0}@keyframes drift{0%{transform:scale(1.12)}to{transform:scale(1)}}@media (prefers-reduced-motion:reduce){#film img{animation:none}}#loader.boot,#loader.boot *{font-family:ui-monospace,Menlo,PingFang TC,Microsoft JhengHei,monospace!important}</style>
-    <script type="module" crossorigin src="./assets/index-BtdaKbNG.js"></script>
+    <script type="module" crossorigin src="./assets/index-DWA2M6tI.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-zwjUlh1u.css">
   </head>
   <body>
@@ -58,7 +58,25 @@
         watch();
         document.addEventListener('visibilitychange', watch); addEventListener('pagehide', off); addEventListener('pageshow', watch);
       }
-      if (live) return;
+      if (live) {
+        // cut15: going in anyway on software rendering — say plainly the picture is degraded
+        try {
+          var g2 = document.createElement('canvas').getContext('webgl2'), x2 = g2.getExtension('WEBGL_debug_renderer_info');
+          if (/swiftshader|llvmpipe|basic render|software/i.test(g2.getParameter(x2 ? x2.UNMASKED_RENDERER_WEBGL : g2.RENDERER))) {
+            var bar = document.createElement('div');
+            bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:rgba(10,14,24,.92);color:#ffd9a0;border:1px solid #ffb03a;border-radius:10px;padding:10px 16px;font:600 14px/1.5 sans-serif;max-width:92vw;text-align:center';
+            bar.textContent = '注意：呢個瀏覽器冇用顯示卡，已降到最低畫質，畫面會模糊同變暗。開啟瀏覽器「硬件加速」再重新啟動，先係正常畫面。';
+            var ok = document.createElement('button');
+            ok.textContent = '知道';
+            ok.style.cssText = 'margin-left:12px;background:#ffb03a;border:0;border-radius:6px;padding:4px 14px;font:700 14px sans-serif;cursor:pointer';
+            ok.onclick = function () { bar.remove(); };
+            bar.appendChild(ok);
+            document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(bar); });
+          }
+          (g2.getExtension('WEBGL_lose_context') || { loseContext: function () {} }).loseContext();
+        } catch (e) {}
+        return;
+      }
       try {
         var g = document.createElement('canvas').getContext('webgl2'), x = g.getExtension('WEBGL_debug_renderer_info');
         if (/swiftshader|llvmpipe|basic render|software/i.test(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER))) film('card');
