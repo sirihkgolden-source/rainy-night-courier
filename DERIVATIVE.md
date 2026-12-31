@@ -38,10 +38,12 @@ the in-game credits screen. Textures CC0, fonts SIL OFL 1.1 (see CREDITS.md).
 
 - Vehicle models were replaced in cut 9: the player's Courier-nine and all
   ten traffic types are original procedural geometry; the trademark GLBs
-  (Lotus/Toyota/KMB etc.) were deleted from the build. The baked
-  night-market district geometry is still the original project's.
-- City layout and the spire: unchanged. District names are fictionalised
-  display names only.
+  (Lotus/Toyota/KMB etc.) were deleted from the build.
+- City layout (cut 20a): replaced with an original radial/ring skeleton
+  (Sign Avenue spine, three ring roads, six radials, five position-based
+  districts); the baked night-market district (119MB) was deleted.
+  The Dispatch Spire keeps its cut-12 form. Ad layout/graphics and the
+  synthesised score timbre still derive from the original.
 
 ## Run locally
 

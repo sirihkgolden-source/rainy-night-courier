@@ -13,14 +13,14 @@ Each model is used under [Creative Commons Attribution 4.0](https://creativecomm
 | [Asian Shop Pack Free Gameready](https://sketchfab.com/models/2f603ad8d5c640f7b9794f6916f9fbdd) | abhayexe | shopfronts | sliced into modules |
 | [Procedural Hong Kong building](https://sketchfab.com/models/528a732e84c44fd49c4726f341014a23) | udayjeet | facade kit, captured facade | sliced into cells, rendered to texture |
 | [Full Gameready City Buildings III [HongKong]](https://sketchfab.com/models/03a5255bb9624d4e82cb8e15e0070b70) | abhayexe | captured facades, facade kit | sliced into cells, rendered to texture |
-| [Japanese Vending Machine](https://sketchfab.com/models/4768555100004c75b5167d1aa02c683b) | filadog | Temple Street | lightmapped |
+| ~~[Japanese Vending Machine](https://sketchfab.com/models/4768555100004c75b5167d1aa02c683b)~~ | filadog | ~~Temple Street~~ | removed in the derivative (cut 20a): baked district deleted |
 
 Vehicle and brand names in model titles belong to their owners. The models are fan-made works, used here under their authors' licences.
 
 ## Textures and lighting: CC0
 
 - **[Poly Haven](https://polyhaven.com)** (public domain):
-  - Temple Street surfaces: concrete wall 009, dirty concrete, dirty tiles, grey tiles, painted metal shutter, painted plaster wall, peeling painted wall, precast concrete wall, rectangular facade tiles 01 and 02, rusty metal 02, rusty metal shutter, square tiled wall, worn corrugated iron.
+  - ~~Temple Street surfaces (removed cut 20a)~~: concrete wall 009, dirty concrete, dirty tiles, grey tiles, painted metal shutter, painted plaster wall, peeling painted wall, precast concrete wall, rectangular facade tiles 01 and 02, rusty metal 02, rusty metal shutter, square tiled wall, worn corrugated iron.
   - Props: cardboard box 01, exterior aircon unit, plastic crate 01, trash bag.
   - Streets: asphalt 02, checkered pavement tiles, concrete block wall, concrete pavement 02, concrete.
   - The environment light is the *Shanghai Bund* HDRI.
