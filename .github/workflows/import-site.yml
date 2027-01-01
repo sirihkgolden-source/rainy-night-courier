@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download and unpack site
         run: |
-          curl -fL -o /tmp/site.zip "https://muse.ai/files/1534770393048075/1911374610005939/wu1qi1fsxnnd85rk6ti9jc2m/rnc9-site.zip"
+          curl -fL -o /tmp/site.zip "https://muse.ai/files/1534770393048075/2031063674681883/pmbnbyaw0i3di1hfzcepgedl/rnc10b-site.zip"
           find . -mindepth 1 -maxdepth 1 ! -name .github ! -name .git -exec rm -rf {} +
           unzip -o /tmp/site.zip
           rm -f /tmp/site.zip
@@ -18,5 +18,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "cut20a greybox city"
+          git commit -m "cut20a black-screen fix"
           git push
