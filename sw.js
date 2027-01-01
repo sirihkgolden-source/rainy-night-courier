@@ -2,7 +2,7 @@
 // and download progressively in-game; they enter the cache as the player actually fetches them,
 // so a second visit starts fast without a 170 MB up-front install.
 // Bump VERSION whenever unhashed public assets change; old caches are deleted on activate.
-const VERSION = 'rnc-v2'; // cut 13: subpath fix, drop any root-scoped cache
+const VERSION = 'rnc-v3'; // cut20a-fix: drop stale caches after baked district removal
 const MAX_CACHE_BYTES = 30 * 1024 * 1024; // skip caching single huge files; quota is shared
 
 self.addEventListener('install', () => self.skipWaiting());
